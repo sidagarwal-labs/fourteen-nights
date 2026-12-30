@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "experiment": "235 games completed across 17 scored snapshots; 12 partial games saved. Four measurements must protect eight unseen bookings.",
-  "learning": "On 34 shared games, the highest of six small-model scores was 158/272 (gpt-5.4-nano). No change: 182. Four fixed checks plus a rule-aware solver: 206.",
+  "experiment": "366 games completed across 17 scored snapshots; 28 partial games saved. Four measurements must protect eight unseen bookings.",
+  "learning": "On 50 shared games, the highest of six small-model scores was 228/400 (gpt-5.6-terra). No change: 258. Four fixed checks plus a rule-aware solver: 290.",
   "next": "Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?"
 }
