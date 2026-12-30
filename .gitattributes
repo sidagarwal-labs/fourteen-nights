@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# v1 checkpoints pin the simulator bytes, including CRLF.
+discovery.py -text

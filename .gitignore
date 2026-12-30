@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+runs/
+*.lock
+*.tmp
+.env*
+*.json
+!results/factory-update.json
+*.jsonl
+*.html
