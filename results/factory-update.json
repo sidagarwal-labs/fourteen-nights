@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "experiment": "635 games completed across 18 scored snapshots; 19 partial games saved. Four measurements must protect eight unseen bookings.",
-  "learning": "On 86 shared games, the highest of six small-model scores was 393/688 (gpt-5.6-terra). No change: 440. Four fixed checks plus a rule-aware solver: 486.",
+  "experiment": "635 games completed across 18 scored snapshots; 19 partial games saved. On 2026-12-31 UTC: 269 new games (41 large pool, 228 small pool).",
+  "learning": "Small pool: On 86 shared games, gpt-5.6-terra led with 393/688 (no change: 440). It fixed 78 faults and changed 125 healthy bookings. On 36 newly matched games it saved 165/288 versus 182 without changes.",
   "next": "Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?"
 }

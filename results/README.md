@@ -1,25 +1,37 @@
 # Fourteen Nights | 2026-12-31 UTC
 
-635 games completed across 18 scored snapshots; 19 partial games saved. Four measurements must protect eight unseen bookings.
+## Daily findings
 
-On 86 shared games, the highest of six small-model scores was 393/688 (gpt-5.6-terra). No change: 440. Four fixed checks plus a rule-aware solver: 486.
+635 games completed across 18 scored snapshots; 19 partial games saved. On 2026-12-31 UTC: 269 new games (41 large pool, 228 small pool).
+
+**Small pool.** On 86 shared games, gpt-5.6-terra led with 393/688 (no change: 440). It fixed 78 faults and changed 125 healthy bookings. On 36 newly matched games it saved 165/288 versus 182 without changes.
 
 **Next question.** Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?
 
-## Matched comparison
+## Matched leaderboards
 
-Only complete sign-reversed pairs shared by all six small models. Refit uses the same four readings but gives the solver the exact rules that models did not receive.
+Ranks use exact hits on complete sign-reversed pairs shared by every model in that pool. Newly matched hits count both games when the last model completes the pair, not just today's calls. Refit gives a solver the same readings and the exact rules that models did not receive. Small samples are descriptive, not evidence of general superiority.
+
+### Small pool
 
 ![Actual hits on identical games versus no change](matched.svg)
 
-| Model | Hits | Expected /8 | Refit hits |
-|---|---:|---:|---:|
-| gpt-5.6-terra | 393/688 | 4.55 | 510/688 |
-| gpt-5.4-nano | 364/688 | 4.38 | 502/688 |
-| gpt-5.6-luna | 347/688 | 4.24 | 502/688 |
-| gpt-5.4-mini | 325/688 | 3.57 | 487/688 |
-| gpt-4.1-mini | 269/688 | 3.09 | 491/688 |
-| gpt-4o-mini | 230/688 | 2.55 | 489/688 |
+Shared layouts: 43. No change: 440/688. Fixed checks plus solver: 486/688.
+
+The solver protected 510/688 using measurements from **gpt-5.6-terra**. The model itself protected 393/688.
+
+| Rank | Model | Hits | Newly matched hits | Expected /8 | Refit hits | Tokens/game |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | gpt-5.6-terra | 393/688 | 165/288 | 4.55 | 510/688 | 10,202 |
+| 2 | gpt-5.4-nano | 364/688 | 138/288 | 4.38 | 502/688 | 25,762 |
+| 3 | gpt-5.6-luna | 347/688 | 140/288 | 4.24 | 502/688 | 29,385 |
+| 4 | gpt-5.4-mini | 325/688 | 135/288 | 3.57 | 487/688 | 54,163 |
+| 5 | gpt-4.1-mini | 269/688 | 107/288 | 3.09 | 491/688 | 2,853 |
+| 6 | gpt-4o-mini | 230/688 | 90/288 | 2.55 | 489/688 | 2,786 |
+
+### Large pool
+
+No complete sign-reversed layout is shared by all models in this pool yet. Individual scores below are not a ranking.
 
 ## All snapshots
 
@@ -61,11 +73,13 @@ Local reservations include ambiguous calls; this is not an invoice.
 | 2026-12-31 04:54 | 0:20:59 | 18 | 689 | cap |
 | 2026-12-31 05:15 | 0:21:05 | 18 | 621 | cap |
 
+Combined across all recorded assignments.
+
 | UTC date | Large pool tokens | Small pool tokens |
 |---|---:|---:|
 | 2026-12-28 | 0 | 7,856 |
 | 2026-12-29 | 191,681 | 2,216,712 |
-| 2026-12-30 | 218,595 | 2,243,660 |
-| 2026-12-31 | 218,597 | 2,243,651 |
+| 2026-12-30 | 437,426 | 4,487,012 |
+| 2026-12-31 | 437,058 | 4,476,040 |
 
 [CSV](scores.csv) · [Protocol and limits](../README.md) · [OpenAI API release dates](https://developers.openai.com/api/docs/changelog/)

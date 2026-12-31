@@ -6,11 +6,11 @@ Fourteen Nights is a synthetic benchmark for making decisions with limited
 evidence. The public track, **Blind Calibration v1**, tests a single incident
 in an observatory archive. No real telescope or booking is involved.
 
-**[Latest measurements](results/README.md)** · [Scores as CSV](results/scores.csv) · [Simulator](discovery.py) · [Exact reference strategies](discovery_study.py)
+**[Daily findings and leaderboards](results/README.md)** · [Scores as CSV](results/scores.csv) · [Simulator](discovery.py) · [Exact reference strategies](discovery_study.py)
 
 ![Mean bookings protected, by API snapshot release date, with game counts](results/release-scores.svg)
 
-## What we have learned
+## Initial observations
 
 The first two development runs and smoke test produced **235 completed games**
 through December 30, 2026 UTC. Eighteen snapshots answered, seventeen had a
@@ -136,7 +136,7 @@ training. Use only the synthetic public protocol, never private incidents.
   overhead and the full output limit **before** each call. A request of
   uncertain delivery stays charged. Reservations include in-flight work.
 * The daily limits are **225,000 large and 2,250,000 small tokens** per UTC
-  day, shared across each pool, not per model. Other organizational traffic
+  day per assigned organization, shared across each pool, not per model. Other organizational traffic
   is invisible here and can cause charges. A request crossing the provider's
   allowance may be billed in full. The worker cannot guarantee zero spend.
 * Stop new admissions with a `PAUSE` file beside the private checkpoint.
@@ -148,8 +148,18 @@ training. Use only the synthetic public protocol, never private incidents.
   checkpoint that reproduces the prior publication. Only five fixed aggregate
   files under `results/` are eligible. No raw model text, request IDs, key,
   personal paths or checkpoint is published. Git history retains previous
-  scorecards. The [software factory](https://agarwal-labs.com/factory) can
-  read the dated note; it is not evidence of a live worker.
+  scorecards. Each leaderboard commit includes the dated findings and the
+  same four-field report used by [Factory Room 08](https://agarwal-labs.com/factory).
+  The publisher checks the room's registration and public report after pushing.
+  If those reads fail, check the feeds again, not the benchmark. **Published**
+  identifies the last verified report, not a running worker.
+
+Daily completions use the UTC date of the last real response in a scored
+game, including resumed games. A layout enters a pool's leaderboard only
+when all registered snapshots in that pool have finished both signs. The
+newly matched column includes both signs once, on the day the layout first
+qualifies. Tied models share a rank. The usage table combines recorded
+assignments; it is not a billing statement.
 
 ### Throughput is not the score
 

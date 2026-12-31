@@ -45,6 +45,73 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(set(note), {"date","experiment","learning","next"})
         self.assertIn("14 games completed", note["experiment"])
         self.assertIn("2 shared games", note["learning"])
+        self.assertIn("2 new games", note["experiment"])
+        self.assertIn("No new shared pairs", note["learning"])
+        self.assertIn("No complete sign-reversed layout", (results.OUT / "README.md").read_text(encoding="utf-8"))
+
+    def test_resumed_sign_completes_one_shared_pair_and_reports_both_ledgers(self):
+        state = results.load(self.path)
+        day = state["runs"][-1]["finished"][:10]
+        state["secondary_usage"] = {day: {"small": {"used": 2345, "pending": 0}}}
+        for games in state["games"].values():
+            for game in games:
+                for call in game["calls"]:
+                    call["at"] = (self.today-timedelta(days=2)).isoformat()+"T02:00:00Z"
+        state["games"]["gpt-5.4-nano"][1]["calls"][-1]["at"] = day+"T02:00:00Z"
+        out = results.generate(state)
+        note = json.loads(out["factory-update.json"])
+        self.assertIn("1 new game ", note["experiment"])
+        self.assertIn("6 models tied", note["learning"])
+        self.assertIn("Newly matched: 2 games", note["learning"])
+        self.assertEqual(out["README.md"].count("| 1 | gpt-"), 6)
+        self.assertIn(f"| {day} | 0 | 302,345 |", out["README.md"])
+        state["secondary_usage"][day]["small"]["pending"] = 20
+        self.path.write_text(json.dumps(state), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "unsettled"):
+            results.load(self.path)
+
+    def test_large_pool_uses_its_own_pairs_when_small_board_stands_still(self):
+        large = [m for m in results.RELEASES if ladder.MODELS[m]["pool"] == "large"]
+        with patch("ladder.check_models", return_value=large), patch("ladder.PAIRS", 1), \
+                patch("test_ladder.USAGE", {"input_tokens": 100, "output_tokens": 100}):
+            daily.once(self.path, self.today)
+        out = results.generate(results.load(self.path))
+        note = json.loads(out["factory-update.json"])
+        self.assertIn("Large pool: On 2 shared games", note["learning"])
+        self.assertIn("12 models tied", note["learning"])
+        self.assertIn("No new shared pairs today", out["README.md"])
+        self.assertIn(note["learning"].split(": ", 1)[1], out["README.md"])
+
+    def test_publication_commits_findings_once_and_checks_room_after_stale_read(self):
+        out = results.generate(results.load(self.path))
+        note = json.loads(out["factory-update.json"])
+        routes = []
+
+        def feed(url, timeout):
+            routes.append(url.split("?")[0])
+            if routes[-1] == daily.SNAPSHOT:
+                return io.StringIO(json.dumps({"calibrationReport": daily.REPOSITORY}))
+            return io.StringIO("{}" if len(routes) == 2 else out["factory-update.json"])
+
+        with patch("daily.clean_head", return_value="test"), patch("daily.git", return_value="results/README.md") as git, \
+                patch("daily.urlopen", side_effect=feed), patch("daily.time.sleep"):
+            daily.publish(out, "test")
+        commits = [c.args for c in git.call_args_list if c.args[0] == "commit"]
+        self.assertEqual(len(commits), 1)
+        self.assertIn(note["learning"], commits[0])
+        self.assertIn(note["experiment"], commits[0])
+        self.assertEqual(sum(c.args[0] == "push" for c in git.call_args_list), 1)
+        self.assertEqual(routes, [daily.SNAPSHOT, daily.REPORT]*2)
+        self.post.assert_not_called()
+
+    def test_missing_factory_registration_surfaces_post_push_failure(self):
+        out = results.generate(results.load(self.path))
+        with patch("daily.clean_head", return_value="test"), patch("daily.git", return_value="results/README.md") as git, \
+                patch("daily.urlopen", side_effect=lambda *a, **kw: io.StringIO("{}")), patch("daily.time.sleep"):
+            with self.assertRaisesRegex(SystemExit, "Published, but Factory verification failed"):
+                daily.publish(out, "test")
+        self.assertEqual(sum(c.args[0] == "push" for c in git.call_args_list), 1)
+        self.post.assert_not_called()
 
     def test_admission_stops_before_spending(self):
         for shift in (-1, 31):

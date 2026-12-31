@@ -1,16 +1,22 @@
 """Run at most one Build-budget window on Windows. Never a scheduler or remote command listener."""
 import argparse
 from datetime import date, timedelta
+from http.client import HTTPException
+import json
 import os
 from pathlib import Path
 import subprocess
 import time
+from urllib.request import urlopen
 
 import ladder
 import results
 
 ROOT = Path(__file__).resolve().parent
-ORIGIN = "https://github.com/sidagarwal-labs/fourteen-nights.git"
+REPOSITORY = "sidagarwal-labs/fourteen-nights"
+ORIGIN = f"https://github.com/{REPOSITORY}.git"
+SNAPSHOT = "https://raw.githubusercontent.com/sidagarwal-labs/portfolio/factory-status/status.json"
+REPORT = f"https://raw.githubusercontent.com/{REPOSITORY}/main/results/factory-update.json"
 OUTPUTS = tuple(f"results/{name}" for name in results.FILES)
 TRAILER = "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 
@@ -31,9 +37,33 @@ def clean_head():
     return head
 
 
+def verify_factory(note):
+    # Use the same minute cache key as the room. Only retry public reads, never collection or Git writes.
+    for attempt in range(3):
+        minute = int(time.time() // 60)
+        try:
+            with urlopen(f"{SNAPSHOT}?minute={minute}", timeout=15) as response:
+                snapshot = json.load(response)
+            if not isinstance(snapshot, dict) or snapshot.get("calibrationReport") != REPOSITORY:
+                raise ValueError("Room 08 is not enrolled in the Factory snapshot.")
+            with urlopen(f"{REPORT}?minute={minute}", timeout=15) as response:
+                if json.load(response) != note:
+                    raise ValueError("Room 08's report does not match this publication.")
+        except (OSError, HTTPException, ValueError) as error:
+            if attempt == 2:
+                raise SystemExit(f"Published, but Factory verification failed: {error} Do not rerun collection.") from error
+            time.sleep(max(1, (minute + 1) * 60 + 1 - time.time()))
+        else:
+            print(f"Verified Room 08 enrollment and public findings for {note['date']} UTC.")
+            return
+
+
 def publish(outputs, expected_head):
     if clean_head() != expected_head:
         raise SystemExit("Benchmark code changed during the run. Review locally.")
+    if set(outputs) != set(results.FILES):
+        raise SystemExit("Expected exactly the five public aggregates.")
+    note = json.loads(outputs["factory-update.json"])
     results.write(outputs)
     if not git("status", "--porcelain", "--", *OUTPUTS):
         print("No new public measurements.")
@@ -41,9 +71,11 @@ def publish(outputs, expected_head):
     git("add", "--", *OUTPUTS)
     if not set(git("diff", "--cached", "--name-only").splitlines()) <= set(OUTPUTS):
         raise SystemExit("Unexpected staged paths. Nothing published.")
-    git("commit", "--only", "-m", "Refresh verified Fourteen Nights results", "-m", TRAILER, "--", *OUTPUTS)
+    git("commit", "--only", "-m", f"Update Fourteen Nights leaderboard for {note['date']} UTC",
+        "-m", note["experiment"], "-m", note["learning"], "-m", TRAILER, "--", *OUTPUTS)
     git("push", "origin", "HEAD:refs/heads/main")
     print("Published verified aggregates at", clean_head())
+    verify_factory(note)
 
 
 def once(path, through, publish_results=False):

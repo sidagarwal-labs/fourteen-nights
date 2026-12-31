@@ -40,12 +40,22 @@ def load(path):
         raise ValueError("Unfinished or failed run. Review the private ledger before continuing.")
     if not timestamp(last["started"]) <= timestamp(last["finished"]) <= datetime.now(timezone.utc):
         raise ValueError("Invalid run time.")
-    for day, pools in state["usage"].items():
-        datetime.strptime(day, "%Y-%m-%d")
-        for pool, usage in pools.items():
-            if pool not in ladder.BUILD or type(usage["used"]) is not int or usage["used"] < 0 or usage["pending"] != 0:
-                raise ValueError("Invalid or unsettled reservations. Review the private ledger.")
+    usage_totals(state)
     return state
+
+
+def usage_totals(state):
+    totals = {}
+    for ledger in (state["usage"], state.get("secondary_usage", {})):
+        for day, pools in ledger.items():
+            date = datetime.strptime(day, "%Y-%m-%d").date().isoformat()
+            total = totals.setdefault(date, Counter())
+            for pool, usage in pools.items():
+                if (pool not in ladder.BUILD or type(usage["used"]) is not int
+                        or usage["used"] < 0 or usage["pending"] != 0):
+                    raise ValueError("Invalid or unsettled reservations. Review the private ledger.")
+                total[pool] += usage["used"]
+    return totals
 
 
 def check_game(label, index, game):
@@ -62,7 +72,11 @@ def check_game(label, index, game):
         if any(type(call["usage"][k]) is not int or call["usage"][k] < 0 for k in ("input", "output")):
             raise ValueError("Invalid token count.")
     if game["result"] is not None:
-        return ladder.score(game)
+        score = ladder.score(game)
+        # A failed response can be followed by synthetic no-change turns with no timestamp.
+        final = next(c for c in reversed(game["calls"]) if c.get("usage"))
+        score["finished"] = timestamp(final["at"]).date().isoformat()
+        return score
 
     # Complete the simulator locally to validate the prefix; never grade these synthetic turns.
     calls = iter(game["calls"])
@@ -114,15 +128,20 @@ def replay(state):
     return rows, by_model
 
 
-def matched(scores):
-    cohort = [m for m in RELEASES if ladder.MODELS[m]["pool"] == "small"]
+def matched(scores, pool="small"):
+    cohort = [m for m in RELEASES if ladder.MODELS[m]["pool"] == pool]
     common = [i for i in range(2*ladder.PAIRS) if all(i in scores.get(m, {}) and (i ^ 1) in scores[m] for m in cohort)]
     if not common:
-        raise ValueError("No complete shared pair for the six-model comparison.")
+        if pool == "small":
+            raise ValueError("No complete shared pair for the six-model comparison.")
+        return [], [], 0, 0
     rows = []
     for label in cohort:
         games = [scores[label][i] for i in common]
+        fixed_faults = sum(g["result"]["answer"][k] == g["result"]["truth"][k] != 0
+                           for g in games for k in ladder.TARGETS)
         rows.append(dict(model=label, hits=sum(g["bookings"] for g in games),
+                         fixed_faults=fixed_faults, tokens=round(mean(g["input"]+g["output"] for g in games)),
                          expected=mean(g["expected"] for g in games),
                          refit=sum(g["result"]["refit"] for g in games)))
     # The no-change fixture always measures the first available standard (S1 through S4).
@@ -130,6 +149,48 @@ def matched(scores):
              for i in common]
     return (common, sorted(rows, key=lambda r: -r["hits"]), sum(g["unchanged"] for g in fixed),
             sum(g["refit"] for g in fixed))
+
+
+def leaderboard(scores, day, comparison):
+    common, cohort, unchanged, fixed = comparison
+    if not common:
+        return ["No complete sign-reversed layout is shared by all models in this pool yet. "
+                "Individual scores below are not a ranking."], "", False
+    # Credit both signs on the day the last missing game makes the layout comparable.
+    new = [i for i in common if max(scores[r["model"]][j]["finished"]
+                                   for r in cohort for j in (i, i ^ 1)) == day]
+    size = len(common) * 8
+    best = cohort[0]
+    ties = sum(r["hits"] == best["hits"] for r in cohort)
+    leader = f"{best['model']} led with" if ties == 1 else f"{ties} models tied at"
+    headline = f"On {len(common)} shared games, {leader} {best['hits']}/{size} (no change: {unchanged})."
+    added = {r["model"]: sum(scores[r["model"]][i]["bookings"] for i in new) for r in cohort}
+    if ties == 1:
+        lost = unchanged + best["fixed_faults"] - best["hits"]
+        headline += f" It fixed {best['fixed_faults']} faults and changed {lost} healthy bookings."
+    if new:
+        baseline = sum(scores[best["model"]][i]["unchanged"] for i in new)
+        if ties == 1:
+            headline += (f" On {len(new)} newly matched games it saved {added[best['model']]}/{len(new)*8} "
+                         f"versus {baseline} without changes.")
+        else:
+            headline += f" Newly matched: {len(new)} games (no change: {baseline}/{len(new)*8})."
+    else:
+        headline += " No new shared pairs today."
+    lines = [f"Shared layouts: {len(common)//2}. No change: {unchanged}/{size}. "
+             f"Fixed checks plus solver: {fixed}/{size}.", ""]
+    if ties == 1:
+        lines += [f"The solver protected {best['refit']}/{size} using measurements from **{best['model']}**. "
+                  f"The model itself protected {best['hits']}/{size}.", ""]
+    lines += ["| Rank | Model | Hits | Newly matched hits | Expected /8 | Refit hits | Tokens/game |",
+              "|---:|---|---:|---:|---:|---:|---:|"]
+    for index, row in enumerate(cohort):
+        if not index or row["hits"] != cohort[index-1]["hits"]:
+            rank = index + 1
+        delta = f"{added[row['model']]}/{len(new)*8}" if new else "-"
+        lines.append(f"| {rank} | {row['model']} | {row['hits']}/{size} | {delta} | "
+                     f"{row['expected']:.2f} | {row['refit']}/{size} | {row['tokens']:,} |")
+    return lines, headline, bool(new)
 
 
 def chart(title, subtitle, entries, maximum, reference, legend):
@@ -158,25 +219,42 @@ def chart(title, subtitle, entries, maximum, reference, legend):
 
 def generate(state):
     rows, scores = replay(state)
-    common, cohort, unchanged, fixed = matched(scores)
+    small = matched(scores)
+    common, cohort, unchanged, fixed = small
     last = state["runs"][-1]
     day = timestamp(last["finished"]).date().isoformat()
     total = sum(r["games"] for r in rows)
     played = sum(bool(r["games"]) for r in rows)
     partial = sum(r["partial"] for r in rows)
+    today = Counter(m for m, games in scores.items() for g in games.values() if g["finished"] == day)
+    small_board, small_summary, new_small = leaderboard(scores, day, small)
+    large_board, large_summary, new_large = leaderboard(scores, day, matched(scores, "large"))
+    large_today = sum(n for m, n in today.items() if ladder.MODELS[m]["pool"] == "large")
     size = len(common)*8
-    leaders = ", ".join(r["model"] for r in cohort if r["hits"] == cohort[0]["hits"])
+    added = sum(today.values())
+    small_today = added - large_today
+    focus_large = large_summary and not new_small and (new_large or small_today == 0)
     update = dict(date=day,
-                  experiment=f"{total} games completed across {played} scored snapshots; {partial} partial games saved. Four measurements must protect eight unseen bookings.",
-                  learning=f"On {len(common)} shared games, the highest of six small-model scores was {cohort[0]['hits']}/{size} ({leaders}). No change: {unchanged}. Four fixed checks plus a rule-aware solver: {fixed}.",
+                  experiment=f"{total} games completed across {played} scored snapshots; {partial} partial games saved. "
+                             f"On {day} UTC: {added} new {'game' if added == 1 else 'games'} "
+                             f"({large_today} large pool, {small_today} small pool).",
+                  learning=("Large pool: " + large_summary if focus_large else "Small pool: " + small_summary),
                   next="Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?")
-    overview = [f"# Fourteen Nights | {day} UTC", "", update["experiment"], "", update["learning"], "",
-                "**Next question.** "+update["next"], "", "## Matched comparison", "",
-                "Only complete sign-reversed pairs shared by all six small models. "
-                "Refit uses the same four readings but gives the solver the exact rules that models did not receive.", "",
+    if any(not line or len(line) > 260 or any(ord(c) < 32 or ord(c) == 127 for c in line) for line in update.values()):
+        raise ValueError("Generated findings exceed the Factory report format.")
+    overview = [f"# Fourteen Nights | {day} UTC", "", "## Daily findings", "", update["experiment"], "",
+                "**Small pool.** "+small_summary, ""]
+    if large_summary:
+        overview += ["**Large pool.** "+large_summary, ""]
+    overview += ["**Next question.** "+update["next"], "",
+                "## Matched leaderboards", "",
+                "Ranks use exact hits on complete sign-reversed pairs shared by every model in that pool. "
+                "Newly matched hits count both games when the last model completes the pair, not just today's calls. "
+                "Refit gives a solver the same readings and the exact rules that models did not receive. "
+                "Small samples are descriptive, not evidence of general superiority.", "",
+                "### Small pool", "",
                 "![Actual hits on identical games versus no change](matched.svg)", "",
-                "| Model | Hits | Expected /8 | Refit hits |", "|---|---:|---:|---:|"]
-    overview += [f"| {r['model']} | {r['hits']}/{size} | {r['expected']:.2f} | {r['refit']}/{size} |" for r in cohort]
+                *small_board, "", "### Large pool", "", *large_board]
     overview += ["", "## All snapshots", "", "![Bookings protected by release date](release-scores.svg)", "",
                  "Each row uses that model's completed games. Compare game counts before scores. "
                  "Pending games do not score zero. Tokens/game includes reasoning and excludes incomplete games.",
@@ -195,10 +273,10 @@ def generate(state):
         attempts = int(r["requests"])
         count = str(len(r["responses"])) if "responses" in r else "not recorded"
         overview.append(f"| {started:%Y-%m-%d %H:%M} | {ended-started} | {count} | {attempts} | {why} |")
-    overview += ["", "| UTC date | Large pool tokens | Small pool tokens |", "|---|---:|---:|"]
-    for d,pools in sorted(state["usage"].items()):
-        numbers = [f"{pools[p]['used']:,}" if p in pools else "-" for p in ("large","small")]
-        overview.append(f"| {datetime.strptime(d,'%Y-%m-%d'):%Y-%m-%d} | {numbers[0]} | {numbers[1]} |")
+    overview += ["", "Combined across all recorded assignments.", "",
+                 "| UTC date | Large pool tokens | Small pool tokens |", "|---|---:|---:|"]
+    for d, pools in sorted(usage_totals(state).items()):
+        overview.append(f"| {d} | {pools['large']:,} | {pools['small']:,} |")
     overview += ["", "[CSV](scores.csv) · [Protocol and limits](../README.md) · [OpenAI API release dates](https://developers.openai.com/api/docs/changelog/)", ""]
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=rows[0], lineterminator="\n")
