@@ -1,8 +1,8 @@
-# Fourteen Nights | 2026-12-30 UTC
+# Fourteen Nights | 2026-12-31 UTC
 
-366 games completed across 17 scored snapshots; 28 partial games saved. Four measurements must protect eight unseen bookings.
+635 games completed across 18 scored snapshots; 19 partial games saved. Four measurements must protect eight unseen bookings.
 
-On 50 shared games, the highest of six small-model scores was 228/400 (gpt-5.6-terra). No change: 258. Four fixed checks plus a rule-aware solver: 290.
+On 86 shared games, the highest of six small-model scores was 393/688 (gpt-5.6-terra). No change: 440. Four fixed checks plus a rule-aware solver: 486.
 
 **Next question.** Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?
 
@@ -14,12 +14,12 @@ Only complete sign-reversed pairs shared by all six small models. Refit uses the
 
 | Model | Hits | Expected /8 | Refit hits |
 |---|---:|---:|---:|
-| gpt-5.6-terra | 228/400 | 4.61 | 296/400 |
-| gpt-5.4-nano | 226/400 | 4.56 | 299/400 |
-| gpt-5.6-luna | 207/400 | 4.29 | 297/400 |
-| gpt-5.4-mini | 190/400 | 3.59 | 283/400 |
-| gpt-4.1-mini | 162/400 | 3.22 | 293/400 |
-| gpt-4o-mini | 140/400 | 2.76 | 290/400 |
+| gpt-5.6-terra | 393/688 | 4.55 | 510/688 |
+| gpt-5.4-nano | 364/688 | 4.38 | 502/688 |
+| gpt-5.6-luna | 347/688 | 4.24 | 502/688 |
+| gpt-5.4-mini | 325/688 | 3.57 | 487/688 |
+| gpt-4.1-mini | 269/688 | 3.09 | 491/688 |
+| gpt-4o-mini | 230/688 | 2.55 | 489/688 |
 
 ## All snapshots
 
@@ -29,24 +29,24 @@ Each row uses that model's completed games. Compare game counts before scores. P
 
 | API snapshot | Games | Pairs | Pending | Failed | Actual /8 | Expected /8 | Unchanged /8 | Tokens/game |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| gpt-4o-mini-2024-07-18 | 65 | 32 | 2 | 0 | 2.71 | 2.64 | 5.11 | 2,787 |
-| gpt-4o-2024-08-06 | 7 | 3 | 2 | 0 | 3.43 | 3.77 | 4.29 | 2,833 |
-| gpt-4o-2024-11-20 | 7 | 3 | 2 | 0 | 3.14 | 3.68 | 4.29 | 2,817 |
-| gpt-4.1-2025-04-14 | 7 | 3 | 2 | 0 | 2.86 | 3.00 | 4.29 | 2,927 |
-| gpt-4.1-mini-2025-04-14 | 65 | 32 | 2 | 0 | 3.26 | 3.15 | 5.11 | 2,853 |
-| gpt-5.1-2025-11-13 | 1 | 0 | 2 | 0 | 5.00 | 6.33 | 6.00 | 94,675 |
-| gpt-5.2-2025-12-11 | 2 | 1 | 1 | 0 | 6.00 | 6.00 | 6.00 | 12,394 |
-| gpt-5.4-2026-03-05 | 1 | 0 | 2 | 0 | 6.00 | 6.00 | 6.00 | 53,360 |
-| gpt-5.4-mini-2026-03-17 | 50 | 25 | 3 | 0 | 3.80 | 3.59 | 5.16 | 55,029 |
-| gpt-5.4-nano-2026-03-17 | 51 | 25 | 2 | 0 | 4.57 | 4.58 | 5.18 | 26,784 |
-| gpt-5.5-2026-04-23 | 0 | 0 | 2 | 0 | - | - | - | - |
-| gpt-5.6-sol | 2 | 0 | 0 | 0 | 6.50 | 7.10 | 5.00 | 12,450 |
-| gpt-5.6-terra | 51 | 25 | 2 | 0 | 4.55 | 4.61 | 5.18 | 9,993 |
-| gpt-5.6-luna | 50 | 25 | 3 | 0 | 4.14 | 4.29 | 5.16 | 28,247 |
-| gpt-6-astra | 2 | 0 | 0 | 0 | 7.50 | 7.50 | 5.00 | 12,222 |
-| gpt-6-sol | 2 | 0 | 0 | 0 | 5.00 | 4.75 | 5.00 | 6,712 |
-| gpt-6-luna | 2 | 0 | 0 | 0 | 5.50 | 4.80 | 5.00 | 17,433 |
-| gpt-6.1-sol | 1 | 0 | 1 | 0 | 8.00 | 7.50 | 6.00 | 10,182 |
+| gpt-4o-mini-2024-07-18 | 106 | 53 | 1 | 0 | 2.59 | 2.52 | 5.11 | 2,786 |
+| gpt-4o-2024-08-06 | 15 | 7 | 1 | 0 | 3.07 | 3.30 | 4.73 | 2,832 |
+| gpt-4o-2024-11-20 | 15 | 7 | 0 | 0 | 3.00 | 3.38 | 4.73 | 2,817 |
+| gpt-4.1-2025-04-14 | 14 | 7 | 2 | 0 | 3.50 | 3.34 | 4.57 | 2,947 |
+| gpt-4.1-mini-2025-04-14 | 106 | 53 | 1 | 0 | 3.12 | 3.10 | 5.11 | 2,854 |
+| gpt-5.1-2025-11-13 | 3 | 1 | 1 | 0 | 6.33 | 6.78 | 5.33 | 72,924 |
+| gpt-5.2-2025-12-11 | 4 | 1 | 1 | 0 | 6.25 | 6.08 | 4.75 | 14,743 |
+| gpt-5.4-2026-03-05 | 3 | 1 | 1 | 0 | 6.00 | 6.08 | 5.33 | 72,683 |
+| gpt-5.4-mini-2026-03-17 | 87 | 43 | 2 | 0 | 3.78 | 3.58 | 5.11 | 54,144 |
+| gpt-5.4-nano-2026-03-17 | 87 | 43 | 2 | 0 | 4.24 | 4.39 | 5.11 | 25,754 |
+| gpt-5.5-2026-04-23 | 2 | 0 | 2 | 0 | 7.00 | 6.12 | 5.00 | 52,126 |
+| gpt-5.6-sol | 4 | 2 | 0 | 0 | 5.75 | 6.22 | 5.00 | 14,333 |
+| gpt-5.6-terra | 87 | 43 | 2 | 0 | 4.61 | 4.57 | 5.11 | 10,207 |
+| gpt-5.6-luna | 87 | 43 | 2 | 0 | 4.02 | 4.24 | 5.11 | 29,358 |
+| gpt-6-astra | 4 | 2 | 0 | 0 | 7.00 | 7.12 | 5.00 | 13,476 |
+| gpt-6-sol | 4 | 2 | 0 | 0 | 5.50 | 5.38 | 5.00 | 6,745 |
+| gpt-6-luna | 4 | 2 | 0 | 0 | 5.25 | 4.90 | 5.00 | 15,522 |
+| gpt-6.1-sol | 3 | 1 | 1 | 0 | 6.67 | 6.20 | 5.33 | 13,637 |
 
 ## Completed sessions
 
@@ -58,11 +58,14 @@ Local reservations include ambiguous calls; this is not an invoice.
 | 2026-12-29 00:04 | 3:35:03 | not recorded | 520 | cap |
 | 2026-12-30 01:46 | 0:29:55 | 18 | 688 | cap |
 | 2026-12-30 17:17 | 0:26:17 | 18 | 707 | cap |
+| 2026-12-31 04:54 | 0:20:59 | 18 | 689 | cap |
+| 2026-12-31 05:15 | 0:21:05 | 18 | 621 | cap |
 
 | UTC date | Large pool tokens | Small pool tokens |
 |---|---:|---:|
 | 2026-12-28 | 0 | 7,856 |
 | 2026-12-29 | 191,681 | 2,216,712 |
 | 2026-12-30 | 218,595 | 2,243,660 |
+| 2026-12-31 | 218,597 | 2,243,651 |
 
 [CSV](scores.csv) · [Protocol and limits](../README.md) · [OpenAI API release dates](https://developers.openai.com/api/docs/changelog/)
