@@ -82,26 +82,37 @@ class DailyTests(unittest.TestCase):
         self.assertIn("No new shared pairs today", out["README.md"])
         self.assertIn(note["learning"].split(": ", 1)[1], out["README.md"])
 
-    def test_publication_commits_findings_once_and_checks_room_after_stale_read(self):
+    def test_publication_commits_once_even_when_room_caches_old_report_for_five_minutes(self):
         out = results.generate(results.load(self.path))
         note = json.loads(out["factory-update.json"])
-        routes = []
+        now = 58
+        expires = now + 300
+        reads = []
+
+        def advance(seconds):
+            nonlocal now
+            now += seconds
 
         def feed(url, timeout):
-            routes.append(url.split("?")[0])
-            if routes[-1] == daily.SNAPSHOT:
+            if url == f"{daily.SNAPSHOT}?minute={int(now // 60)}":
                 return io.StringIO(json.dumps({"calibrationReport": daily.REPOSITORY}))
-            return io.StringIO("{}" if len(routes) == 2 else out["factory-update.json"])
+            self.assertEqual(url, f"{daily.REPORT}?minute={int(now // 60)}")
+            reads.append(url)
+            if now < expires:
+                return io.StringIO(json.dumps(dict(note, learning="Prior findings.")))
+            return io.StringIO(out["factory-update.json"])
 
         with patch("daily.clean_head", return_value="test"), patch("daily.git", return_value="results/README.md") as git, \
-                patch("daily.urlopen", side_effect=feed), patch("daily.time.sleep"):
+                patch("daily.urlopen", side_effect=feed), patch("daily.time.time", side_effect=lambda: now), \
+                patch("daily.time.sleep", side_effect=advance):
             daily.publish(out, "test")
         commits = [c.args for c in git.call_args_list if c.args[0] == "commit"]
         self.assertEqual(len(commits), 1)
         self.assertIn(note["learning"], commits[0])
         self.assertIn(note["experiment"], commits[0])
         self.assertEqual(sum(c.args[0] == "push" for c in git.call_args_list), 1)
-        self.assertEqual(routes, [daily.SNAPSHOT, daily.REPORT]*2)
+        self.assertGreaterEqual(now, expires)
+        self.assertEqual(len(reads), len(set(reads)))
         self.post.assert_not_called()
 
     def test_missing_factory_registration_surfaces_post_push_failure(self):

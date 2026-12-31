@@ -150,8 +150,10 @@ training. Use only the synthetic public protocol, never private incidents.
   personal paths or checkpoint is published. Git history retains previous
   scorecards. Each leaderboard commit includes the dated findings and the
   same four-field report used by [Factory Room 08](https://agarwal-labs.com/factory).
-  The publisher checks the room's registration and public report after pushing.
-  If those reads fail, check the feeds again, not the benchmark. **Published**
+  After pushing, the publisher checks the room's registration and public report.
+  It retries only those reads across up to six minute boundaries to allow
+  GitHub's five-minute cache to expire. If verification still fails, check
+  the feeds again, not the benchmark. **Published**
   identifies the last verified report, not a running worker.
 
 Daily completions use the UTC date of the last real response in a scored

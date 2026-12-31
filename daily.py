@@ -38,8 +38,9 @@ def clean_head():
 
 
 def verify_factory(note):
-    # Use the same minute cache key as the room. Only retry public reads, never collection or Git writes.
-    for attempt in range(3):
+    # The first minute may be partial. Allow five full minutes for GitHub's cached report to expire.
+    retries = 6
+    for attempt in range(retries + 1):
         minute = int(time.time() // 60)
         try:
             with urlopen(f"{SNAPSHOT}?minute={minute}", timeout=15) as response:
@@ -50,7 +51,7 @@ def verify_factory(note):
                 if json.load(response) != note:
                     raise ValueError("Room 08's report does not match this publication.")
         except (OSError, HTTPException, ValueError) as error:
-            if attempt == 2:
+            if attempt == retries:
                 raise SystemExit(f"Published, but Factory verification failed: {error} Do not rerun collection.") from error
             time.sleep(max(1, (minute + 1) * 60 + 1 - time.time()))
         else:
