@@ -17,7 +17,7 @@ REPOSITORY = "sidagarwal-labs/fourteen-nights"
 ORIGIN = f"https://github.com/{REPOSITORY}.git"
 SNAPSHOT = "https://raw.githubusercontent.com/sidagarwal-labs/portfolio/factory-status/status.json"
 REPORT = f"https://raw.githubusercontent.com/{REPOSITORY}/main/results/factory-update.json"
-OUTPUTS = tuple(f"results/{name}" for name in results.FILES)
+PUBLIC = (*(f"results/{name}" for name in results.FILES), "README.md")
 TRAILER = "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 
 
@@ -66,14 +66,14 @@ def publish(outputs, expected_head):
         raise SystemExit("Expected exactly the five public aggregates.")
     note = json.loads(outputs["factory-update.json"])
     results.write(outputs)
-    if not git("status", "--porcelain", "--", *OUTPUTS):
+    if not git("status", "--porcelain", "--", *PUBLIC):
         print("No new public measurements.")
         return
-    git("add", "--", *OUTPUTS)
-    if not set(git("diff", "--cached", "--name-only").splitlines()) <= set(OUTPUTS):
+    git("add", "--", *PUBLIC)
+    if not set(git("diff", "--cached", "--name-only").splitlines()) <= set(PUBLIC):
         raise SystemExit("Unexpected staged paths. Nothing published.")
     git("commit", "--only", "-m", f"Update Fourteen Nights leaderboard for {note['date']} UTC",
-        "-m", note["experiment"], "-m", note["learning"], "-m", TRAILER, "--", *OUTPUTS)
+        "-m", note["experiment"], "-m", note["learning"], "-m", TRAILER, "--", *PUBLIC)
     git("push", "origin", "HEAD:refs/heads/main")
     print("Published verified aggregates at", clean_head())
     verify_factory(note)
@@ -102,7 +102,7 @@ def once(path, through, publish_results=False):
     head = clean_head() if publish_results else None
     if publish_results:
         previous = results.generate(state)
-        if any((results.OUT / name).read_text(encoding="utf-8") != text for name, text in previous.items()):
+        if not results.published(previous):
             raise SystemExit("Checkpoint does not reproduce the published results. Reconcile manually before spending.")
     runner = ladder.Ladder(path)
     runner.configure(active)

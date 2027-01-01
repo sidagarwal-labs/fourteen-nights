@@ -13,6 +13,8 @@ import ladder
 
 OUT = Path(__file__).resolve().parent / "results"
 FILES = ("README.md", "scores.csv", "release-scores.svg", "matched.svg", "factory-update.json")
+# The project README is reviewed source except for this one generated block.
+BEGIN, END = "<!-- latest-findings:start -->", "<!-- latest-findings:end -->"
 
 # API launch dates from https://developers.openai.com/api/docs/changelog/
 RELEASES = {
@@ -292,17 +294,44 @@ def generate(state):
     return dict(zip(FILES, ("\n".join(overview),buf.getvalue(),release,paired,json.dumps(update,indent=2)+"\n"), strict=True))
 
 
+def front_page(readme, outputs):
+    """Replace only the project README's generated block with the daily findings."""
+    if readme.count(BEGIN) != 1 or readme.count(END) != 1 or readme.index(BEGIN) > readme.index(END):
+        raise ValueError("The project README needs exactly one generated latest-findings block.")
+    findings = outputs["README.md"].partition("\n## Daily findings\n\n")[2].partition("\n\n## Matched leaderboards")[0]
+    if not findings:
+        raise ValueError("The generated report has no daily findings.")
+    day = json.loads(outputs["factory-update.json"])["date"]
+    block = [BEGIN, "", f"## Latest findings | {day} UTC", "", findings, "",
+             "![Models compared on identical pairs against a fixed-check solver and leaving bookings alone]"
+             "(results/matched.svg)", "",
+             "Refreshed with each daily publication. "
+             "[Matched leaderboards, every snapshot and token use](results/README.md)", "", END]
+    before, _, rest = readme.partition(BEGIN)
+    return before + "\n".join(block) + rest.partition(END)[2]
+
+
 def write(outputs):
+    front = OUT.parent / "README.md"
+    if OUT.is_symlink() or front.is_symlink() or any((OUT / name).is_symlink() for name in FILES):
+        raise ValueError("Refusing to publish through a symbolic link.")
+    readme = front_page(front.read_text(encoding="utf-8"), outputs)
     OUT.mkdir(exist_ok=True)
     for name in FILES:
-        path = OUT / name
-        if path.is_symlink() or OUT.is_symlink():
-            raise ValueError("Refusing to publish through a symbolic link.")
-        path.write_text(outputs[name], encoding="utf-8", newline="\n")
+        (OUT / name).write_text(outputs[name], encoding="utf-8", newline="\n")
+    front.write_text(readme, encoding="utf-8", newline="\n")
+
+
+def published(outputs):
+    """Whether the checkout holds exactly these outputs, including the README's generated block."""
+    if any((OUT / name).read_text(encoding="utf-8") != text for name, text in outputs.items()):
+        return False
+    readme = (OUT.parent / "README.md").read_text(encoding="utf-8")
+    return front_page(readme, outputs) == readme
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("checkpoint", type=Path)
     write(generate(load(cli.parse_args().checkpoint)))
-    print("Validated and generated aggregate results. Nothing pushed.")
+    print("Validated and generated aggregate results and the README findings. Nothing pushed.")

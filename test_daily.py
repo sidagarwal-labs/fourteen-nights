@@ -22,6 +22,8 @@ class DailyTests(unittest.TestCase):
         self.today = date.fromisoformat(ladder.utc_day())
         yesterday = (self.today - timedelta(days=1)).isoformat()
         stack.enter_context(patch.object(results, "OUT", folder / "public"))
+        self.readme = folder / "README.md"
+        self.readme.write_text(f"# Project\n\n{results.BEGIN}\n{results.END}\n\n## Protocol\n", encoding="utf-8")
         stack.enter_context(patch("ladder.keep_awake"))
         stack.enter_context(patch("ladder.HTTPSConnection", side_effect=AssertionError("No network in tests")))
         stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
@@ -122,6 +124,34 @@ class DailyTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "Published, but Factory verification failed"):
                 daily.publish(out, "test")
         self.assertEqual(sum(c.args[0] == "push" for c in git.call_args_list), 1)
+        self.post.assert_not_called()
+
+    def test_publication_refreshes_only_the_readme_findings_block(self):
+        out = results.generate(results.load(self.path))
+        note = json.loads(out["factory-update.json"])
+        self.readme.write_text(self.readme.read_text(encoding="utf-8").replace(results.END, "Old findings.\n"+results.END),
+                               encoding="utf-8")
+        with patch("daily.clean_head", return_value="test"), patch("daily.git", return_value="README.md") as git, \
+                patch("daily.verify_factory"):
+            daily.publish(out, "test")
+        text = self.readme.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith(f"# Project\n\n{results.BEGIN}\n"))
+        self.assertTrue(text.endswith(f"{results.END}\n\n## Protocol\n"))
+        self.assertNotIn("Old findings.", text)
+        self.assertIn(f"## Latest findings | {note['date']} UTC", text)
+        self.assertIn(note["experiment"], text)
+        self.assertIn(note["learning"].split(": ", 1)[1], text)
+        self.assertTrue(results.published(out))
+        commit = next(c.args for c in git.call_args_list if c.args[0] == "commit")
+        self.assertEqual(commit[-len(daily.PUBLIC):], daily.PUBLIC)
+        self.assertIn("README.md", daily.PUBLIC)
+
+    def test_readme_without_findings_block_stops_before_spending(self):
+        results.write(results.generate(results.load(self.path)))
+        self.readme.write_text("# Project\n", encoding="utf-8")
+        with patch("daily.clean_head", return_value="same"), self.assertRaisesRegex(ValueError, "latest-findings"):
+            daily.once(self.path, self.today, True)
+        self.key.assert_not_called()
         self.post.assert_not_called()
 
     def test_admission_stops_before_spending(self):

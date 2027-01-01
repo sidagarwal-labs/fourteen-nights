@@ -10,14 +10,30 @@ in an observatory archive. No real telescope or booking is involved.
 
 ![Mean bookings protected, by API snapshot release date, with game counts](results/release-scores.svg)
 
+<!-- latest-findings:start -->
+
+## Latest findings | 2027-01-01 UTC
+
+812 games completed across 18 scored snapshots; 20 partial games saved. On 2027-01-01 UTC: 177 new games (35 large pool, 142 small pool).
+
+**Small pool.** On 112 shared games, gpt-5.6-terra led with 510/896 (no change: 570). It fixed 103 faults and changed 163 healthy bookings. On 26 newly matched games it saved 117/208 versus 130 without changes.
+
+**Large pool.** On 4 shared games, 2 models tied at 28/32 (no change: 20). Newly matched: 4 games (no change: 20/32).
+
+**Next question.** Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?
+
+![Models compared on identical pairs against a fixed-check solver and leaving bookings alone](results/matched.svg)
+
+Refreshed with each daily publication. [Matched leaderboards, every snapshot and token use](results/README.md)
+
+<!-- latest-findings:end -->
+
 ## Initial observations
 
 The first two development runs and smoke test produced **235 completed games**
 through December 30, 2026 UTC. Eighteen snapshots answered, seventeen had a
-complete game, and twelve unfinished games were saved. The chart above updates
+complete game, and twelve unfinished games were saved. The charts above update
 with each publication. The observations below describe that initial sample.
-
-![Models compared on identical pairs against a fixed-check solver and leaving bookings alone](results/matched.svg)
 
 * **Changing less often helped.** Across 34 identical games (17 paired
   layouts), GPT-5.4 Nano protected 158 of 272 bookings and Mini protected
@@ -108,9 +124,10 @@ The [public results](results/) are aggregates, not replayable raw answers.
 To replay a private checkpoint of your own, use `python ladder_report.py
 PATH_TO_CHECKPOINT` (private HTML and JSON alongside it). `python results.py
 PATH_TO_CHECKPOINT` builds the public tables, two SVG charts and the
-[Factory note](results/factory-update.json) locally. It requires at least one
-complete pair in common for the six-model comparison. Nothing is pushed by
-either reporting command.
+[Factory note](results/factory-update.json) locally, and refreshes the
+generated Latest findings block at the top of this README. It requires at
+least one complete pair in common for the six-model comparison. Nothing is
+pushed by either reporting command.
 
 ## Collection and publication
 
@@ -146,7 +163,9 @@ training. Use only the synthetic public protocol, never private incidents.
   already in flight. Review interrupted runs manually. Do not delete the ledger.
 * `--publish` requires a clean, synced `main` in the owned repository and a
   checkpoint that reproduces the prior publication. Only five fixed aggregate
-  files under `results/` are eligible. No raw model text, request IDs, key,
+  files under `results/` and the generated Latest findings block in this
+  README are eligible; README text outside the block is never rewritten.
+  No raw model text, request IDs, key,
   personal paths or checkpoint is published. Git history retains previous
   scorecards. Each leaderboard commit includes the dated findings and the
   same four-field report used by [Factory Room 08](https://agarwal-labs.com/factory).
