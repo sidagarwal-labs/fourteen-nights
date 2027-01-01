@@ -1,98 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="951" viewBox="0 0 1060 951" role="img">
-<title>Bookings protected / 8  |  API release order</title><desc>2026-12-31 UTC   /   635 completed games   /   Higher is better Dashed: no change in expectation (5/8). Gold: fewer than five games. Individual samples are not matched.</desc>
+<title>Bookings protected / 8  |  API release order</title><desc>2027-01-01 UTC   /   812 completed games   /   Higher is better Dashed: no change in expectation (5/8). Gold: fewer than five games. Individual samples are not matched.</desc>
 <rect width="1060" height="951" rx="14" fill="#0b192b"/>
 <g fill="#eaf4fb" font-family="Arial, sans-serif" font-size="17">
 <text x="28" y="40" font-size="25" font-weight="bold">Bookings protected / 8  |  API release order</text>
-<text x="28" y="72" fill="#bfd1df">2026-12-31 UTC   /   635 completed games   /   Higher is better</text>
+<text x="28" y="72" fill="#bfd1df">2027-01-01 UTC   /   812 completed games   /   Higher is better</text>
 <text x="28" y="115">2024-07-18   gpt-4o-mini</text>
-<text x="252" y="115" fill="#bfd1df" font-size="15">106 games</text>
+<text x="252" y="115" fill="#bfd1df" font-size="15">124 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 109H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 109H530.20"/>
-<text x="940" y="115" font-weight="bold" fill="#68d9c2">2.59</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 109H530.37"/>
+<text x="940" y="115" font-weight="bold" fill="#68d9c2">2.60</text>
 <text x="28" y="158">2024-08-06   gpt-4o</text>
-<text x="252" y="158" fill="#bfd1df" font-size="15">15 games</text>
+<text x="252" y="158" fill="#bfd1df" font-size="15">21 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 152H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 152H563.73"/>
-<text x="940" y="158" font-weight="bold" fill="#68d9c2">3.07</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 152H569.14"/>
+<text x="940" y="158" font-weight="bold" fill="#68d9c2">3.14</text>
 <text x="28" y="201">2024-11-20   gpt-4o</text>
-<text x="252" y="201" fill="#bfd1df" font-size="15">15 games</text>
+<text x="252" y="201" fill="#bfd1df" font-size="15">21 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 195H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 195H559.00"/>
-<text x="940" y="201" font-weight="bold" fill="#68d9c2">3.00</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 195H569.14"/>
+<text x="940" y="201" font-weight="bold" fill="#68d9c2">3.14</text>
 <text x="28" y="244">2025-04-14   gpt-4.1</text>
-<text x="252" y="244" fill="#bfd1df" font-size="15">14 games</text>
+<text x="252" y="244" fill="#bfd1df" font-size="15">21 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 238H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 238H594.50"/>
-<text x="940" y="244" font-weight="bold" fill="#68d9c2">3.50</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 238H602.95"/>
+<text x="940" y="244" font-weight="bold" fill="#68d9c2">3.62</text>
 <text x="28" y="287">2025-04-14   gpt-4.1-mini</text>
-<text x="252" y="287" fill="#bfd1df" font-size="15">106 games</text>
+<text x="252" y="287" fill="#bfd1df" font-size="15">124 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 281H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 281H567.71"/>
-<text x="940" y="287" font-weight="bold" fill="#68d9c2">3.12</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 281H567.02"/>
+<text x="940" y="287" font-weight="bold" fill="#68d9c2">3.11</text>
 <text x="28" y="330">2025-11-13   gpt-5.1</text>
-<text x="252" y="330" fill="#bfd1df" font-size="15">3 games</text>
+<text x="252" y="330" fill="#bfd1df" font-size="15">4 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 324H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 324H795.67"/>
-<text x="940" y="330" font-weight="bold" fill="#ffd092">6.33</text>
+<path stroke="#ffd092" stroke-width="12" d="M346 324H825.25"/>
+<text x="940" y="330" font-weight="bold" fill="#ffd092">6.75</text>
 <text x="28" y="373">2025-12-11   gpt-5.2</text>
-<text x="252" y="373" fill="#bfd1df" font-size="15">4 games</text>
+<text x="252" y="373" fill="#bfd1df" font-size="15">6 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 367H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 367H789.75"/>
-<text x="940" y="373" font-weight="bold" fill="#ffd092">6.25</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 367H760.17"/>
+<text x="940" y="373" font-weight="bold" fill="#68d9c2">5.83</text>
 <text x="28" y="416">2026-03-05   gpt-5.4</text>
-<text x="252" y="416" fill="#bfd1df" font-size="15">3 games</text>
+<text x="252" y="416" fill="#bfd1df" font-size="15">4 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 410H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 410H772.00"/>
-<text x="940" y="416" font-weight="bold" fill="#ffd092">6.00</text>
+<path stroke="#ffd092" stroke-width="12" d="M346 410H754.25"/>
+<text x="940" y="416" font-weight="bold" fill="#ffd092">5.75</text>
 <text x="28" y="459">2026-03-17   gpt-5.4-mini</text>
-<text x="252" y="459" fill="#bfd1df" font-size="15">87 games</text>
+<text x="252" y="459" fill="#bfd1df" font-size="15">112 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 453H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 453H614.49"/>
-<text x="940" y="459" font-weight="bold" fill="#68d9c2">3.78</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 453H598.30"/>
+<text x="940" y="459" font-weight="bold" fill="#68d9c2">3.55</text>
 <text x="28" y="502">2026-03-17   gpt-5.4-nano</text>
-<text x="252" y="502" fill="#bfd1df" font-size="15">87 games</text>
+<text x="252" y="502" fill="#bfd1df" font-size="15">115 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 496H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 496H647.14"/>
-<text x="940" y="502" font-weight="bold" fill="#68d9c2">4.24</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 496H652.23"/>
+<text x="940" y="502" font-weight="bold" fill="#68d9c2">4.31</text>
 <text x="28" y="545">2026-04-24   gpt-5.5</text>
-<text x="252" y="545" fill="#bfd1df" font-size="15">2 games</text>
+<text x="252" y="545" fill="#bfd1df" font-size="15">4 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 539H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 539H843.00"/>
-<text x="940" y="545" font-weight="bold" fill="#ffd092">7.00</text>
+<path stroke="#ffd092" stroke-width="12" d="M346 539H736.50"/>
+<text x="940" y="545" font-weight="bold" fill="#ffd092">5.50</text>
 <text x="28" y="588">2026-07-09   gpt-5.6-sol</text>
-<text x="252" y="588" fill="#bfd1df" font-size="15">4 games</text>
+<text x="252" y="588" fill="#bfd1df" font-size="15">6 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 582H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 582H754.25"/>
-<text x="940" y="588" font-weight="bold" fill="#ffd092">5.75</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 582H724.67"/>
+<text x="940" y="588" font-weight="bold" fill="#68d9c2">5.33</text>
 <text x="28" y="631">2026-07-09   gpt-5.6-terra</text>
-<text x="252" y="631" fill="#bfd1df" font-size="15">87 games</text>
+<text x="252" y="631" fill="#bfd1df" font-size="15">115 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 625H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 625H673.25"/>
-<text x="940" y="631" font-weight="bold" fill="#68d9c2">4.61</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 625H670.75"/>
+<text x="940" y="631" font-weight="bold" fill="#68d9c2">4.57</text>
 <text x="28" y="674">2026-07-09   gpt-5.6-luna</text>
-<text x="252" y="674" fill="#bfd1df" font-size="15">87 games</text>
+<text x="252" y="674" fill="#bfd1df" font-size="15">112 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 668H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 668H631.63"/>
-<text x="940" y="674" font-weight="bold" fill="#68d9c2">4.02</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 668H634.44"/>
+<text x="940" y="674" font-weight="bold" fill="#68d9c2">4.06</text>
 <text x="28" y="717">2026-09-03   gpt-6-astra</text>
-<text x="252" y="717" fill="#bfd1df" font-size="15">4 games</text>
+<text x="252" y="717" fill="#bfd1df" font-size="15">6 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 711H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 711H843.00"/>
-<text x="940" y="717" font-weight="bold" fill="#ffd092">7.00</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 711H795.67"/>
+<text x="940" y="717" font-weight="bold" fill="#68d9c2">6.33</text>
 <text x="28" y="760">2026-09-22   gpt-6-sol</text>
-<text x="252" y="760" fill="#bfd1df" font-size="15">4 games</text>
+<text x="252" y="760" fill="#bfd1df" font-size="15">6 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 754H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 754H736.50"/>
-<text x="940" y="760" font-weight="bold" fill="#ffd092">5.50</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 754H689.17"/>
+<text x="940" y="760" font-weight="bold" fill="#68d9c2">4.83</text>
 <text x="28" y="803">2026-09-22   gpt-6-luna</text>
-<text x="252" y="803" fill="#bfd1df" font-size="15">4 games</text>
+<text x="252" y="803" fill="#bfd1df" font-size="15">6 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 797H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 797H718.75"/>
-<text x="940" y="803" font-weight="bold" fill="#ffd092">5.25</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 797H689.17"/>
+<text x="940" y="803" font-weight="bold" fill="#68d9c2">4.83</text>
 <text x="28" y="846">2026-09-29   gpt-6.1-sol</text>
-<text x="252" y="846" fill="#bfd1df" font-size="15">3 games</text>
+<text x="252" y="846" fill="#bfd1df" font-size="15">5 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 840H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 840H819.33"/>
-<text x="940" y="846" font-weight="bold" fill="#ffd092">6.67</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 840H786.20"/>
+<text x="940" y="846" font-weight="bold" fill="#68d9c2">6.20</text>
 <path stroke="#eaf4fb" stroke-dasharray="4 4" stroke-width="2" d="M701.00 91V881"/>
 <text x="28" y="924" fill="#bfd1df" font-size="16">Dashed: no change in expectation (5/8). Gold: fewer than five games. Individual samples are not matched.</text></g></svg>
