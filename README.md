@@ -12,13 +12,13 @@ in an observatory archive. No real telescope or booking is involved.
 
 <!-- latest-findings:start -->
 
-## Latest findings | 2027-01-01 UTC
+## Latest findings | 2027-01-02 UTC
 
-812 games completed across 18 scored snapshots; 20 partial games saved. On 2027-01-01 UTC: 177 new games (35 large pool, 142 small pool).
+910 games completed across 18 scored snapshots; 7 partial games saved. On 2027-01-02 UTC: 98 new games (32 large pool, 66 small pool).
 
-**Small pool.** On 112 shared games, gpt-5.6-terra led with 510/896 (no change: 570). It fixed 103 faults and changed 163 healthy bookings. On 26 newly matched games it saved 117/208 versus 130 without changes.
+**Small pool.** On 128 shared games, gpt-5.6-terra led with 591/1024 (no change: 654). It fixed 125 faults and changed 188 healthy bookings. On 16 newly matched games it saved 81/128 versus 84 without changes.
 
-**Large pool.** On 4 shared games, 2 models tied at 28/32 (no change: 20). Newly matched: 4 games (no change: 20/32).
+**Large pool.** On 4 shared games, 2 models tied at 28/32 (no change: 20). No new shared pairs today.
 
 **Next question.** Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?
 

@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="478" viewBox="0 0 1060 478" role="img">
-<title>Same games  |  Correct bookings</title><desc>56 shared layouts   /   Both signs   /   896 target bookings Dashed: no change (570/896). The fixed solver always checks S1 to S4. Scores use identical cases.</desc>
+<title>Same games  |  Correct bookings</title><desc>64 shared layouts   /   Both signs   /   1024 target bookings Dashed: no change (654/1024). The fixed solver always checks S1 to S4. Scores use identical cases.</desc>
 <rect width="1060" height="478" rx="14" fill="#0b192b"/>
 <g fill="#eaf4fb" font-family="Arial, sans-serif" font-size="17">
 <text x="28" y="40" font-size="25" font-weight="bold">Same games  |  Correct bookings</text>
-<text x="28" y="72" fill="#bfd1df">56 shared layouts   /   Both signs   /   896 target bookings</text>
+<text x="28" y="72" fill="#bfd1df">64 shared layouts   /   Both signs   /   1024 target bookings</text>
 <text x="28" y="115">gpt-5.6-terra</text>
-<text x="252" y="115" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="115" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 109H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 109H669.30"/>
-<text x="940" y="115" font-weight="bold">510</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 109H673.82"/>
+<text x="940" y="115" font-weight="bold">591</text>
 <text x="28" y="158">gpt-5.4-nano</text>
-<text x="252" y="158" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="158" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 152H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 152H653.46"/>
-<text x="940" y="158" font-weight="bold">485</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 152H655.52"/>
+<text x="940" y="158" font-weight="bold">558</text>
 <text x="28" y="201">gpt-5.6-luna</text>
-<text x="252" y="201" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="201" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 195H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 195H634.44"/>
-<text x="940" y="201" font-weight="bold">455</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 195H636.66"/>
+<text x="940" y="201" font-weight="bold">524</text>
 <text x="28" y="244">gpt-5.4-mini</text>
-<text x="252" y="244" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="244" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 238H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 238H598.30"/>
-<text x="940" y="244" font-weight="bold">398</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 238H599.49"/>
+<text x="940" y="244" font-weight="bold">457</text>
 <text x="28" y="287">gpt-4.1-mini</text>
-<text x="252" y="287" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="287" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 281H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 281H570.41"/>
-<text x="940" y="287" font-weight="bold">354</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 281H567.88"/>
+<text x="940" y="287" font-weight="bold">400</text>
 <text x="28" y="330">gpt-4o-mini</text>
-<text x="252" y="330" fill="#bfd1df" font-size="15">112 games</text>
+<text x="252" y="330" fill="#bfd1df" font-size="15">128 games</text>
 <path stroke="#253c51" stroke-width="12" d="M346 324H914"/>
-<path stroke="#68d9c2" stroke-width="12" d="M346 324H526.04"/>
-<text x="940" y="330" font-weight="bold">284</text>
+<path stroke="#68d9c2" stroke-width="12" d="M346 324H529.60"/>
+<text x="940" y="330" font-weight="bold">331</text>
 <text x="28" y="373">Fixed + solver</text>
 <text x="252" y="373" fill="#bfd1df" font-size="15">Known rules</text>
 <path stroke="#253c51" stroke-width="12" d="M346 367H914"/>
-<path stroke="#ffd092" stroke-width="12" d="M346 367H749.81"/>
-<text x="940" y="373" font-weight="bold">637</text>
-<path stroke="#eaf4fb" stroke-dasharray="4 4" stroke-width="2" d="M707.34 91V408"/>
-<text x="28" y="451" fill="#bfd1df" font-size="16">Dashed: no change (570/896). The fixed solver always checks S1 to S4. Scores use identical cases.</text></g></svg>
+<path stroke="#ffd092" stroke-width="12" d="M346 367H748.70"/>
+<text x="940" y="373" font-weight="bold">726</text>
+<path stroke="#eaf4fb" stroke-dasharray="4 4" stroke-width="2" d="M708.77 91V408"/>
+<text x="28" y="451" fill="#bfd1df" font-size="16">Dashed: no change (654/1024). The fixed solver always checks S1 to S4. Scores use identical cases.</text></g></svg>

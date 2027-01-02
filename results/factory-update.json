@@ -1,6 +1,6 @@
 {
-  "date": "2027-01-01",
-  "experiment": "812 games completed across 18 scored snapshots; 20 partial games saved. On 2027-01-01 UTC: 177 new games (35 large pool, 142 small pool).",
-  "learning": "Small pool: On 112 shared games, gpt-5.6-terra led with 510/896 (no change: 570). It fixed 103 faults and changed 163 healthy bookings. On 26 newly matched games it saved 117/208 versus 130 without changes.",
+  "date": "2027-01-02",
+  "experiment": "910 games completed across 18 scored snapshots; 7 partial games saved. On 2027-01-02 UTC: 98 new games (32 large pool, 66 small pool).",
+  "learning": "Small pool: On 128 shared games, gpt-5.6-terra led with 591/1024 (no change: 654). It fixed 125 faults and changed 188 healthy bookings. On 16 newly matched games it saved 81/128 versus 84 without changes.",
   "next": "Can a model beat fixed checks on new paired cases when the same solver interprets both sets of readings?"
 }
